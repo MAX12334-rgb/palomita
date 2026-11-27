@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Un Mensaje Especial Para Ti 🕊️💌</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tipografías románticas y legibles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Configuración de fuentes y estilos base */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-romantic {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-handwriting {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Fondo degradado de atardecer pastel animado */
+        .sky-bg {
+            background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 30%, #fbcfe8 65%, #e0e7ff 100%);
+            background-size: 200% 200%;
+            animation: skyShift 18s ease-in-out infinite;
+        }
+
+        @keyframes skyShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Animación de nubes flotando suavemente */
+        .cloud-drift-slow {
+            animation: driftRight 45s linear infinite;
+        }
+        .cloud-drift-fast {
+            animation: driftLeft 35s linear infinite;
+        }
+
+        @keyframes driftRight {
+            0% { transform: translateX(-15vw); }
+            100% { transform: translateX(115vw); }
+        }
+        @keyframes driftLeft {
+            0% { transform: translateX(115vw); }
+            100% { transform: translateX(-20vw); }
+        }
+
+        /* Vuelo de entrada de la paloma */
+        @keyframes flyIn {
+            0% {
+                transform: translate(-110vw, -25vh) rotate(-12deg) scale(0.75);
+                opacity: 0;
+            }
+            30% {
+                opacity: 1;
+            }
+            65% {
+                transform: translate(4vw, 3vh) rotate(4deg) scale(1.02);
+            }
+            100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Flotación constante una vez que la paloma llega al centro */
+        @keyframes hoverFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(-1.5deg);
+            }
+        }
+
+        .dove-flying-in {
+            animation: flyIn 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .dove-hovering {
+            animation: hoverFloat 3.4s ease-in-out infinite;
+        }
+
+        /* Aleteo de las alas de la paloma */
+        .wing-back {
+            transform-origin: 112px 92px;
+            animation: flapBack 0.52s ease-in-out infinite alternate;
+        }
+
+        .wing-front {
+            transform-origin: 104px 100px;
+            animation: flapFront 0.52s ease-in-out infinite alternate;
+        }
+
+        @keyframes flapBack {
+            0% { transform: rotate(-18deg) scaleY(0.95); }
+            100% { transform: rotate(22deg) scaleY(0.8); }
+        }
+
+        @keyframes flapFront {
+            0% { transform: rotate(-12deg) scaleY(1); }
+            100% { transform: rotate(28deg) scaleY(0.75); }
+        }
+
+        /* Balanceo del sobre colgando del pico */
+        .envelope-dangle {
+            transform-origin: 158px 80px;
+            animation: dangle 3.4s ease-in-out infinite;
+        }
+
+        @keyframes dangle {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        /* Latido del sello de corazón */
+        .heart-pulse {
+            transform-origin: 158px 111px;
+            animation: pulseSeal 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseSeal {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.14); }
+        }
+
+        /* Textura de papel elegante para la carta */
+        .paper-texture {
+            background-color: #fffdf9;
+            background-image: 
+                radial-gradient(#f3e8e2 0.75px, transparent 0.75px),
+                linear-gradient(to bottom, rgba(255,245,247,0.4), rgba(253,242,248,0.8));
+            background-size: 20px 20px, 100% 100%;
+            box-shadow: 0 20px 50px -12px rgba(190, 24, 93, 0.22), 0 0 0 1px rgba(244, 114, 182, 0.2);
+        }
+
+        /* Partículas flotantes (corazones y pétalos) */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-15vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Lluvia de pétalos y corazones al abrir la carta */
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 45;
+            animation: fallDown ease-out forwards;
+        }
+
+        @keyframes fallDown {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) translateX(var(--sway, 40px)) rotate(540deg);
+                opacity: 0;
+            }
+        }
+
+        /* Transición suave de la carta */
+        .letter-reveal {
+            animation: letterPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes letterPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.75) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="sky-bg min-h-screen w-full relative overflow-hidden flex flex-col items-center justify-center text-rose-950">
+
+    <!-- Contenedor de partículas ambientales de fondo -->
+    <div id="ambient-particles" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Nubes decorativas suaves -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-70">
+        <!-- Nube 1 -->
+        <svg class="cloud-drift-slow absolute top-12 left-0 w-44 sm:w-64 text-white/80 fill-current" viewBox="0 0 200 70">
+            <path d="M25,60 H165 C182,60 192,48 190,34 C188,20 175,13 162,16 C155,4 138,-2 123,5 C110,-4 88,-2 78,12 C63,8 46,16 42,30 C26,30 14,40 16,52 C17,57 21,60 25,60 Z"/>
+        </svg>
+        <!-- Nube 2 -->
+        <svg class="cloud-drift-fast absolute top-1/4 right-0 w-36 sm:w-52 text-white/60 fill-current" viewBox="0 0 200 70">
+            <path d="M25,60 H165 C182,60 192,48 190,34 C188,20 175,13 162,16 C155,4 138,-2 123,5 C110,-4 88,-2 78,12 C63,8 46,16 42,30 C26,30 14,40 16,52 C17,57 21,60 25,60 Z"/>
+        </svg>
+        <!-- Nube 3 -->
+        <svg class="cloud-drift-slow absolute bottom-16 left-10 w-48 sm:w-72 text-white/50 fill-current" style="animation-delay: -18s;" viewBox="0 0 200 70">
+            <path d="M25,60 H165 C182,60 192,48 190,34 C188,20 175,13 162,16 C155,4 138,-2 123,5 C110,-4 88,-2 78,12 C63,8 46,16 42,30 C26,30 14,40 16,52 C17,57 21,60 25,60 Z"/>
+        </svg>
+    </div>
+
+    <!-- Botón discreto en esquina superior derecha para personalizar y generar link -->
+    <button id="btn-open-editor" title="Personalizar y crear enlace" 
+        class="fixed top-4 right-4 z-30 flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/45 hover:bg-white/80 backdrop-blur-md text-rose-800/80 hover:text-rose-900 text-xs sm:text-sm font-medium shadow-sm border border-white/60 transition-all duration-300 cursor-pointer">
+        <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+        </svg>
+        <span id="editor-btn-label">Personalizar</span>
+    </button>
+
+    <!-- ESCENA PRINCIPAL: Paloma Mensajera con el Sobre -->
+    <main id="dove-scene" class="relative z-10 flex flex-col items-center justify-center w-full max-w-lg px-4 py-8 transition-all duration-500">
+        
+        <!-- Etiqueta superior con el destinatario -->
+        <div id="recipient-badge" class="opacity-0 transition-opacity duration-700 mb-2 px-4 py-1.5 rounded-full bg-white/65 backdrop-blur-sm border border-rose-200/70 shadow-sm text-rose-700 text-sm sm:text-base font-medium">
+            Para <span id="badge-to-name" class="font-semibold text-rose-600">ti</span> ✨
+        </div>
+
+        <!-- Contenedor animado de la Paloma SVG -->
+        <div id="dove-wrapper" class="dove-flying-in cursor-pointer select-none group relative w-72 h-64 sm:w-80 sm:h-72 flex items-center justify-center" role="button" tabindex="0" aria-label="Abrir sobre con mensaje de amor">
+            
+            <!-- Resplandor suave detrás de la paloma -->
+            <div class="absolute w-44 h-44 bg-white/50 rounded-full blur-2xl group-hover:bg-rose-200/60 transition-colors duration-500"></div>
+
+            <!-- SVG Detallado de la Paloma Blanca y el Sobre -->
+            <svg id="dove-svg" viewBox="0 0 220 190" class="w-full h-full drop-shadow-[0_14px_20px_rgba(190,24,93,0.18)] overflow-visible transition-transform duration-300 group-hover:scale-105">
+                <defs>
+                    <!-- Gradiente plumaje blanco perla -->
+                    <linearGradient id="doveBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="70%" stop-color="#fff8fa"/>
+                        <stop offset="100%" stop-color="#fce7f3"/>
+                    </linearGradient>
+                    <!-- Gradiente ala trasera -->
+                    <linearGradient id="wingBackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#f8fafc"/>
+                        <stop offset="100%" stop-color="#fbcfe8"/>
+                    </linearGradient>
+                    <!-- Gradiente sobre crema -->
+                    <linearGradient id="envGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#fffdf9"/>
+                        <stop offset="100%" stop-color="#ffe4e6"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- ALA TRASERA (detrás del cuerpo) -->
+                <g class="wing-back">
+                    <path d="M112,92 C92,50 58,34 44,44 C56,56 64,66 56,74 C68,78 76,84 72,92 C86,95 100,96 112,92 Z" 
+                          fill="url(#wingBackGrad)" stroke="#f9a8d4" stroke-width="1.2" stroke-linejoin="round"/>
+                </g>
+
+                <!-- RAMITA DE OLIVO / FLOR SUTIL EN LA COLA O PATITAS -->
+                <g transform="translate(88, 118) rotate(-10)">
+                    <path d="M0,0 Q-12,8 -22,12" stroke="#86efac" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="-10" cy="5" rx="4" ry="2" transform="rotate(-25 -10 5)" fill="#4ade80"/>
+                    <ellipse cx="-18" cy="10" rx="4" ry="2" transform="rotate(-15 -18 10)" fill="#4ade80"/>
+                </g>
+
+                <!-- CUERPO Y COLA DE LA PALOMA -->
+                <path d="M24,106 L58,96 C74,88 94,82 114,82 C122,70 132,63 142,66 C150,68 153,75 151,82 C148,92 138,104 124,112 C104,122 76,122 56,113 L26,122 L36,112 Z" 
+                      fill="url(#doveBodyGrad)" stroke="#f472b6" stroke-width="1.3" stroke-linejoin="round"/>
+
+                <!-- DETALLES DE PLUMAS EN LA COLA -->
+                <path d="M36,112 L52,106 M30,117 L50,110" stroke="#fbcfe8" stroke-width="1.2" stroke-linecap="round"/>
+
+                <!-- MEJILLA ROSADA Y OJO TIERNO -->
+                <circle cx="141" cy="76" r="2.2" fill="#334155"/>
+                <circle cx="141.7" cy="75.3" r="0.7" fill="#ffffff"/>
+                <ellipse cx="137" cy="80.5" rx="3.2" ry="1.8" fill="#fda4af" opacity="0.7"/>
+
+                <!-- PICO DE LA PALOMA -->
+                <path d="M150,76 L161,80 L150,83 Z" fill="#fb923c" stroke="#ea580c" stroke-width="0.8" stroke-linejoin="round"/>
+
+                <!-- ALA DELANTERA (animada) -->
+                <g class="wing-front">
+                    <path d="M104,98 C82,56 44,44 26,56 C40,68 50,78 40,86 C54,90 66,94 60,102 C76,105 92,104 104,98 Z" 
+                          fill="#ffffff" stroke="#f472b6" stroke-width="1.3" stroke-linejoin="round"/>
+                    <!-- Líneas suaves de plumas -->
+                    <path d="M90,92 C72,72 54,64 42,62 M86,96 C68,82 54,78 46,78" stroke="#fce7f3" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                </g>
+
+                <!-- SOBRE CON MENSAJE COLGANDO DEL PICO -->
+                <g class="envelope-dangle">
+                    <!-- Hilo / listón rosado que une el pico con el sobre -->
+                    <path d="M158,80 L146,94 M158,80 L170,94" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="round"/>
+                    
+                    <!-- Cuerpo del sobre -->
+                    <rect x="131" y="93" width="54" height="36" rx="5" fill="url(#envGrad)" stroke="#fb7185" stroke-width="1.6"/>
+                    
+                    <!-- Solapas del sobre -->
+                    <path d="M132,94 L158,113 L184,94" fill="none" stroke="#fb7185" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M132,128 L149,112 M184,128 L167,112" stroke="#fda4af" stroke-width="1.2" stroke-linecap="round"/>
+                    
+                    <!-- Sello de corazón rojo en el centro -->
+                    <g class="heart-pulse">
+                        <path d="M158,118 C158,118 149,112.5 149,107 C149,104 151.5,102 154,102 C155.8,102 157.3,103 158,104.3 C158.7,103 160.2,102 162,102 C164.5,102 167,104 167,107 C167,112.5 158,118 158,118 Z" 
+                              fill="#e11d48" stroke="#fff1f2" stroke-width="0.8"/>
+                    </g>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Indicación interactiva debajo de la paloma -->
+        <div id="tap-prompt" class="opacity-0 transition-all duration-700 mt-4 text-center">
+            <button id="btn-open-envelope" class="group inline-flex flex-col items-center gap-1.5 px-6 py-3 rounded-2xl bg-white/75 hover:bg-white/95 backdrop-blur-md shadow-md hover:shadow-lg border border-rose-200 transition-all duration-300 cursor-pointer active:scale-95">
+                <span class="text-rose-600 font-semibold text-base sm:text-lg flex items-center gap-2">
+                    <span>¡Tienes un mensaje especial!</span>
+                    <span class="inline-block animate-bounce">💌</span>
+                </span>
+                <span class="text-xs sm:text-sm text-rose-800/75 font-normal">
+                    Toca el sobre o la paloma para abrirlo
+                </span>
+            </button>
+        </div>
+    </main>
+
+    <!-- CARTA DESPLEGADA (Modal / Vista de lectura romántica) -->
+    <section id="letter-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 sm:p-6 bg-rose-950/25 backdrop-blur-sm">
+        <div id="letter-card" class="paper-texture relative w-full max-w-md rounded-3xl p-6 sm:p-9 text-rose-950 border border-rose-200/80 max-h-[88vh] overflow-y-auto">
+            
+            <!-- Adorno superior de corazón y líneas doradas/rosadas -->
+            <div class="flex items-center justify-center gap-3 mb-5">
+                <span class="h-px w-12 bg-gradient-to-r from-transparent to-rose-300"></span>
+                <div class="w-9 h-9 rounded-full bg-rose-100 flex items-center justify-center text-rose-500 shadow-inner">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+                <span class="h-px w-12 bg-gradient-to-l from-transparent to-rose-300"></span>
+            </div>
+
+            <!-- Saludo -->
+            <h1 class="font-romantic text-2xl sm:text-3xl font-bold text-rose-700 mb-4 text-center">
+                Querida <span id="letter-to">Señorita Pollo</span>,
+            </h1>
+
+            <!-- Cuerpo del mensaje -->
+            <div class="my-4 px-1">
+                <p id="letter-message" class="text-rose-900/90 text-base sm:text-lg leading-relaxed whitespace-pre-line text-center font-normal">
+Señorita Pollo,
+
+Esta paloma viene a avisarte que ya me voy. ¿Vas a subir a despedirte o me voy así nomás?
+                </p>
+            </div>
+
+            <!-- Sección de Video dentro de la carta -->
+            <div id="letter-video-container" class="hidden my-5 rounded-2xl overflow-hidden bg-rose-950/5 border border-rose-200/80 shadow-sm">
+                <video id="letter-video-player" controls playsinline loop preload="metadata"
+                    class="w-full max-h-60 object-contain bg-rose-950/90 rounded-t-2xl">
+                    Tu navegador no soporta la reproducción de video.
+                </video>
+                <div class="flex items-center justify-between px-3 py-2 bg-rose-50/90 text-xs text-rose-700">
+                    <span id="letter-video-caption" class="truncate font-medium">🎬 Recuerdo en video</span>
+                    <button type="button" id="btn-toggle-loop" class="shrink-0 ml-2 px-2.5 py-1 rounded-full bg-white hover:bg-rose-100 border border-rose-200 text-rose-700 font-medium transition-colors cursor-pointer">
+                        🔁 Repetir: ON
+                    </button>
+                </div>
+            </div>
+
+            <!-- Firma -->
+            <div class="mt-6 pt-4 border-t border-rose-200/60 text-right">
+                <p id="letter-from" class="font-handwriting text-2xl sm:text-3xl text-rose-600 font-bold">
+                    Con todo mi cariño
+                </p>
+            </div>
+
+            <!-- Botones de acción al pie de la carta -->
+            <div class="mt-6 flex items-center justify-center gap-3">
+                <button id="btn-replay-flight" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-100/80 hover:bg-rose-200/80 text-rose-700 font-medium text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                    <span>🕊️</span>
+                    <span>Ver volar de nuevo</span>
+                </button>
+                <button id="btn-more-hearts" type="button" class="py-2.5 px-4 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-medium text-xs sm:text-sm shadow-sm transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                    <span>Enviar más amor</span>
+                    <span>💖</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE PERSONALIZACIÓN Y GENERADOR DE LINK -->
+    <section id="editor-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-rose-950/40 backdrop-blur-sm">
+        <div class="bg-white/95 backdrop-blur-md w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl border border-rose-100 text-rose-950 max-h-[92vh] overflow-y-auto">
+            
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🕊️</span>
+                    <h2 class="font-romantic text-xl font-bold text-rose-800">Personalizar Mensaje</h2>
+                </div>
+                <button id="btn-close-editor" class="p-2 rounded-full text-rose-400 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer" aria-label="Cerrar panel">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-rose-700/80 mb-5">
+                Escribe tu dedicatoria y genera un enlace mágico. Cuando ella lo abra, verá volar a la paloma directamente con tu carta.
+            </p>
+
+            <form id="customizer-form" class="space-y-4">
+                <!-- Campo: Para -->
+                <div>
+                    <label for="input-to" class="block text-xs font-semibold uppercase tracking-wider text-rose-700 mb-1">
+                        Para (Nombre o apodo de ella)
+                    </label>
+                    <input type="text" id="input-to" maxlength="40" placeholder="Ej. Mi amor, Princesa, Sofía..." 
+                        class="w-full px-4 py-2.5 rounded-xl bg-rose-50/60 border border-rose-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-200 outline-none text-sm text-rose-950 transition-all">
+                </div>
+
+                <!-- Campo: Mensaje -->
+                <div>
+                    <label for="input-msg" class="block text-xs font-semibold uppercase tracking-wider text-rose-700 mb-1">
+                        Tu mensaje de amor
+                    </label>
+                    <textarea id="input-msg" rows="4" maxlength="600" placeholder="Escribe aquí lo que siente tu corazón..." 
+                        class="w-full px-4 py-2.5 rounded-xl bg-rose-50/60 border border-rose-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-200 outline-none text-sm text-rose-950 transition-all resize-none"></textarea>
+                </div>
+
+                <!-- Campo: Firma -->
+                <div>
+                    <label for="input-from" class="block text-xs font-semibold uppercase tracking-wider text-rose-700 mb-1">
+                        Firma (De parte de)
+                    </label>
+                    <input type="text" id="input-from" maxlength="40" placeholder="Ej. Con todo mi cariño, Tu novio..." 
+                        class="w-full px-4 py-2.5 rounded-xl bg-rose-50/60 border border-rose-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-200 outline-none text-sm text-rose-950 transition-all">
+                </div>
+
+                <!-- Campo: Video (Subir archivo o URL directa) -->
+                <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-rose-700">
+                            Video adjunto (opcional)
+                        </label>
+                        <button type="button" id="btn-clear-video" class="hidden text-xs text-rose-500 hover:text-rose-700 font-medium cursor-pointer">
+                            Quitar video
+                        </button>
+                    </div>
+
+                    <!-- Subir archivo desde dispositivo -->
+                    <div>
+                        <label for="input-video-file" class="flex items-center justify-center gap-2 w-full px-3 py-2.5 rounded-xl bg-white hover:bg-rose-50 border border-dashed border-rose-300 text-rose-700 text-xs sm:text-sm font-medium cursor-pointer transition-colors">
+                            <span>📹</span>
+                            <span id="video-file-label">Elegir video de tu dispositivo</span>
+                        </label>
+                        <input type="file" id="input-video-file" accept="video/*" class="hidden">
+                    </div>
+
+                    <!-- O pegar URL directa -->
+                    <div>
+                        <label for="input-video-url" class="block text-[11px] text-rose-600/80 mb-1">
+                            O pega un enlace directo de video (.mp4, .webm, etc.)
+                        </label>
+                        <input type="url" id="input-video-url" placeholder="https://ejemplo.com/video.mp4" 
+                            class="w-full px-3 py-2 rounded-xl bg-white border border-rose-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-200 outline-none text-xs text-rose-950 transition-all">
+                    </div>
+                    <p id="video-local-note" class="hidden text-[11px] text-amber-700 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5">
+                        💡 Los videos subidos desde tu dispositivo se reproducen al instante aquí, pero para compartir por enlace usa una URL pública de video.
+                    </p>
+                </div>
+
+                <!-- Botón para actualizar vista previa y generar link -->
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold text-sm shadow-md shadow-rose-500/25 transition-all cursor-pointer active:scale-[0.99]">
+                    Guardar y Generar Enlace ✨
+                </button>
+            </form>
+
+            <!-- Caja con el enlace generado y botón de copiar -->
+            <div id="share-box" class="hidden mt-5 pt-4 border-t border-rose-100 space-y-2.5">
+                <label class="block text-xs font-semibold text-rose-800">
+                    ¡Listo! Copia este enlace y envíaselo por WhatsApp:
+                </label>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="generated-url" readonly 
+                        class="w-full px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 select-all outline-none">
+                    <button type="button" id="btn-copy-link" 
+                        class="shrink-0 px-4 py-2 rounded-xl bg-rose-800 hover:bg-rose-900 text-white text-xs font-medium transition-colors cursor-pointer">
+                        Copiar enlace
+                    </button>
+                </div>
+                <p id="copy-feedback" class="hidden text-xs text-emerald-600 font-medium text-center">
+                    ✅ ¡Enlace copiado! Ya puedes pegarlo en su chat.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /**
+         * Lógica principal de la Paloma Mensajera de Amor
+         * Maneja codificación URL, animaciones de vuelo, apertura de carta y partículas.
+         */
+        (function () {
+            // Valores por defecto románticos para Señorita Pollo
+            const DEFAULT_DATA = {
+                to: "Señorita Pollo",
+                msg: "Señorita Pollo,\n\nEsta paloma viene a avisarte que ya me voy. ¿Vas a subir a despedirte o me voy así nomás?",
+                from: "Con todo mi cariño",
+                videoUrl: "16E2A0D8-1E0B-4431-87B4-AA5CA731DE69.MP4",
+                videoName: "Video para ti"
+            };
+
+            let currentData = { ...DEFAULT_DATA };
+            let activeObjectUrl = null;
+            let isRecipientMode = false;
+
+            // Referencias del DOM
+            const doveWrapper = document.getElementById('dove-wrapper');
+            const recipientBadge = document.getElementById('recipient-badge');
+            const badgeToName = document.getElementById('badge-to-name');
+            const tapPrompt = document.getElementById('tap-prompt');
+            const btnOpenEnvelope = document.getElementById('btn-open-envelope');
+            
+            const letterModal = document.getElementById('letter-modal');
+            const letterTo = document.getElementById('letter-to');
+            const letterMessage = document.getElementById('letter-message');
+            const letterFrom = document.getElementById('letter-from');
+            const btnReplayFlight = document.getElementById('btn-replay-flight');
+            const btnMoreHearts = document.getElementById('btn-more-hearts');
+
+            const btnOpenEditor = document.getElementById('btn-open-editor');
+            const editorBtnLabel = document.getElementById('editor-btn-label');
+            const editorModal = document.getElementById('editor-modal');
+            const btnCloseEditor = document.getElementById('btn-close-editor');
+            const customizerForm = document.getElementById('customizer-form');
+            const inputTo = document.getElementById('input-to');
+            const inputMsg = document.getElementById('input-msg');
+            const inputFrom = document.getElementById('input-from');
+            const shareBox = document.getElementById('share-box');
+            const generatedUrlInput = document.getElementById('generated-url');
+            const btnCopyLink = document.getElementById('btn-copy-link');
+            const copyFeedback = document.getElementById('copy-feedback');
+            const ambientContainer = document.getElementById('ambient-particles');
+
+            const letterVideoContainer = document.getElementById('letter-video-container');
+            const letterVideoPlayer = document.getElementById('letter-video-player');
+            const letterVideoCaption = document.getElementById('letter-video-caption');
+            const btnToggleLoop = document.getElementById('btn-toggle-loop');
+            const inputVideoFile = document.getElementById('input-video-file');
+            const videoFileLabel = document.getElementById('video-file-label');
+            const inputVideoUrl = document.getElementById('input-video-url');
+            const btnClearVideo = document.getElementById('btn-clear-video');
+            const videoLocalNote = document.getElementById('video-local-note');
+
+            /**
+             * Codifica un objeto JSON a Base64 seguro para URL
+             */
+            function encodeDataToBase64(dataObj) {
+                try {
+                    const jsonStr = JSON.stringify(dataObj);
+                    const utf8Bytes = new TextEncoder().encode(jsonStr);
+                    let binString = "";
+                    utf8Bytes.forEach((b) => { binString += String.fromCharCode(b); });
+                    return btoa(binString).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+                } catch (e) {
+                    console.error("Error codificando mensaje:", e);
+                    return "";
+                }
+            }
+
+            /**
+             * Decodifica Base64 seguro desde la URL
+             */
+            function decodeDataFromBase64(base64Url) {
+                try {
+                    let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                    while (base64.length % 4) { base64 += '='; }
+                    const binString = atob(base64);
+                    const bytes = new Uint8Array(binString.length);
+                    for (let i = 0; i < binString.length; i++) {
+                        bytes[i] = binString.charCodeAt(i);
+                    }
+                    const jsonStr = new TextDecoder().decode(bytes);
+                    return JSON.parse(jsonStr);
+                } catch (e) {
+                    console.warn("No se pudo decodificar parámetro 'm', intentando query params estándar.");
+                    return null;
+                }
+            }
+
+            /**
+             * Lee los parámetros de la URL al iniciar
+             */
+            function loadDataFromURL() {
+                const params = new URLSearchParams(window.location.search);
+                
+                // Opción 1: Parámetro compacto ?m=base64
+                if (params.has('m')) {
+                    const decoded = decodeDataFromBase64(params.get('m'));
+                    if (decoded && (decoded.to || decoded.msg || decoded.from || decoded.videoUrl)) {
+                        currentData.to = decoded.to || DEFAULT_DATA.to;
+                        currentData.msg = decoded.msg || DEFAULT_DATA.msg;
+                        currentData.from = decoded.from || DEFAULT_DATA.from;
+                        currentData.videoUrl = decoded.videoUrl || "";
+                        currentData.videoName = decoded.videoName || "";
+                        isRecipientMode = true;
+                        return;
+                    }
+                }
+
+                // Opción 2: Parámetros legibles ?to=...&msg=...&from=...
+                if (params.has('to') || params.has('msg') || params.has('from')) {
+                    currentData.to = params.get('to') || DEFAULT_DATA.to;
+                    currentData.msg = params.get('msg') || DEFAULT_DATA.msg;
+                    currentData.from = params.get('from') || DEFAULT_DATA.from;
+                    currentData.videoUrl = params.get('video') || "";
+                    isRecipientMode = true;
+                }
+            }
+
+            /**
+             * Actualiza el reproductor de video dentro de la carta
+             */
+            function renderVideoSection() {
+                if (currentData.videoUrl) {
+                    letterVideoPlayer.src = currentData.videoUrl;
+                    letterVideoCaption.textContent = currentData.videoName
+                        ? `🎬 ${currentData.videoName}`
+                        : "🎬 Video para ti";
+                    letterVideoContainer.classList.remove('hidden');
+                    btnClearVideo.classList.remove('hidden');
+                } else {
+                    letterVideoPlayer.pause();
+                    letterVideoPlayer.removeAttribute('src');
+                    letterVideoPlayer.load();
+                    letterVideoContainer.classList.add('hidden');
+                    btnClearVideo.classList.add('hidden');
+                }
+            }
+
+            /**
+             * Actualiza el contenido visual de la carta y el indicador superior
+             */
+            function renderMessageContent() {
+                badgeToName.textContent = currentData.to;
+                letterTo.textContent = currentData.to;
+                letterMessage.textContent = currentData.msg;
+                letterFrom.textContent = currentData.from;
+                renderVideoSection();
+
+                // Si abrió un enlace personalizado, hacemos el botón de edición ultra discreto
+                if (isRecipientMode) {
+                    btnOpenEditor.classList.remove('px-3', 'bg-white/45');
+                    btnOpenEditor.classList.add('p-2', 'bg-white/25', 'opacity-50', 'hover:opacity-100');
+                    editorBtnLabel.classList.add('hidden');
+                }
+            }
+
+            /**
+             * Inicia o reinicia la animación de vuelo de la paloma
+             */
+            function startDoveFlight() {
+                // Ocultar carta si estaba abierta
+                letterModal.classList.add('hidden');
+
+                // Resetear estados visuales
+                recipientBadge.classList.add('opacity-0');
+                tapPrompt.classList.add('opacity-0');
+                
+                doveWrapper.classList.remove('dove-hovering', 'dove-flying-in');
+                // Forzar reflow para reiniciar animación CSS
+                void doveWrapper.offsetWidth;
+                doveWrapper.classList.add('dove-flying-in');
+
+                // Cuando termina el vuelo de entrada (2.6s), pasa a flotar suavemente y muestra el aviso
+                setTimeout(() => {
+                    doveWrapper.classList.remove('dove-flying-in');
+                    doveWrapper.classList.add('dove-hovering');
+                    recipientBadge.classList.remove('opacity-0');
+                    tapPrompt.classList.remove('opacity-0');
+                }, 2400);
+            }
+
+            /**
+             * Crea lluvia de corazones y pétalos al abrir el sobre
+             */
+            function triggerRomanticBurst(count = 28) {
+                const symbols = ['❤️', '💖', '🌸', '💕', '🌷', '✨'];
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('div');
+                    el.className = 'burst-particle';
+                    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    
+                    const left = Math.random() * 100;
+                    const size = 14 + Math.random() * 16;
+                    const duration = 2.5 + Math.random() * 2.5;
+                    const delay = Math.random() * 0.6;
+                    const sway = (Math.random() - 0.5) * 140;
+
+                    el.style.left = `${left}vw`;
+                    el.style.fontSize = `${size}px`;
+                    el.style.animationDuration = `${duration}s`;
+                    el.style.animationDelay = `${delay}s`;
+                    el.style.setProperty('--sway', `${sway}px`);
+
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), (duration + delay) * 1000 + 100);
+                }
+            }
+
+            /**
+             * Genera partículas flotantes continuas en el cielo
+             */
+            function startAmbientParticles() {
+                const symbols = ['🤍', '💕', '🌸', '✨'];
+                setInterval(() => {
+                    if (ambientContainer.childElementCount > 14) return;
+                    const el = document.createElement('div');
+                    el.className = 'floating-particle';
+                    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    
+                    const left = Math.random() * 100;
+                    const size = 12 + Math.random() * 12;
+                    const duration = 9 + Math.random() * 7;
+
+                    el.style.left = `${left}vw`;
+                    el.style.fontSize = `${size}px`;
+                    el.style.animationDuration = `${duration}s`;
+
+                    ambientContainer.appendChild(el);
+                    setTimeout(() => el.remove(), duration * 1000);
+                }, 1300);
+            }
+
+            /**
+             * Abre el sobre y muestra la carta
+             */
+            function openLetter() {
+                letterModal.classList.remove('hidden');
+                triggerRomanticBurst(30);
+                if (currentData.videoUrl) {
+                    letterVideoPlayer.play().catch(() => {
+                        // Algunos móviles bloquean autoplay con sonido hasta que el usuario toque play
+                    });
+                }
+            }
+
+            // Alternar repetición en bucle del video
+            btnToggleLoop.addEventListener('click', () => {
+                letterVideoPlayer.loop = !letterVideoPlayer.loop;
+                btnToggleLoop.textContent = letterVideoPlayer.loop ? "🔁 Repetir: ON" : "🔁 Repetir: OFF";
+            });
+
+            // Manejar selección de archivo de video desde el dispositivo
+            inputVideoFile.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+
+                if (activeObjectUrl) {
+                    URL.revokeObjectURL(activeObjectUrl);
+                }
+                activeObjectUrl = URL.createObjectURL(file);
+                currentData.videoUrl = activeObjectUrl;
+                currentData.videoName = file.name;
+                inputVideoUrl.value = "";
+                videoFileLabel.textContent = `📹 ${file.name}`;
+                btnClearVideo.classList.remove('hidden');
+                videoLocalNote.classList.remove('hidden');
+            });
+
+            // Manejar enlace directo de video escrito a mano
+            inputVideoUrl.addEventListener('input', () => {
+                const urlVal = inputVideoUrl.value.trim();
+                if (urlVal) {
+                    if (activeObjectUrl) {
+                        URL.revokeObjectURL(activeObjectUrl);
+                        activeObjectUrl = null;
+                    }
+                    currentData.videoUrl = urlVal;
+                    currentData.videoName = "";
+                    videoFileLabel.textContent = "Elegir video de tu dispositivo";
+                    btnClearVideo.classList.remove('hidden');
+                    videoLocalNote.classList.add('hidden');
+                }
+            });
+
+            // Quitar video adjunto
+            btnClearVideo.addEventListener('click', () => {
+                if (activeObjectUrl) {
+                    URL.revokeObjectURL(activeObjectUrl);
+                    activeObjectUrl = null;
+                }
+                currentData.videoUrl = "";
+                currentData.videoName = "";
+                inputVideoFile.value = "";
+                inputVideoUrl.value = "";
+                videoFileLabel.textContent = "Elegir video de tu dispositivo";
+                btnClearVideo.classList.add('hidden');
+                videoLocalNote.classList.add('hidden');
+            });
+
+            // Eventos para abrir el sobre
+            doveWrapper.addEventListener('click', openLetter);
+            doveWrapper.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openLetter();
+                }
+            });
+            btnOpenEnvelope.addEventListener('click', openLetter);
+
+            // Eventos dentro de la carta
+            btnReplayFlight.addEventListener('click', () => {
+                startDoveFlight();
+            });
+
+            btnMoreHearts.addEventListener('click', () => {
+                triggerRomanticBurst(24);
+            });
+
+            // Eventos del modal de personalización
+            btnOpenEditor.addEventListener('click', () => {
+                inputTo.value = currentData.to;
+                inputMsg.value = currentData.msg;
+                inputFrom.value = currentData.from;
+                inputVideoUrl.value = activeObjectUrl ? "" : (currentData.videoUrl || "");
+                videoFileLabel.textContent = currentData.videoName
+                    ? `📹 ${currentData.videoName}`
+                    : "Elegir video de tu dispositivo";
+                btnClearVideo.classList.toggle('hidden', !currentData.videoUrl);
+                videoLocalNote.classList.toggle('hidden', !activeObjectUrl);
+                copyFeedback.classList.add('hidden');
+                editorModal.classList.remove('hidden');
+            });
+
+            btnCloseEditor.addEventListener('click', () => {
+                editorModal.classList.add('hidden');
+            });
+
+            // Cerrar modales al tocar el fondo oscuro
+            letterModal.addEventListener('click', (e) => {
+                if (e.target === letterModal) {
+                    letterVideoPlayer.pause();
+                    letterModal.classList.add('hidden');
+                }
+            });
+            editorModal.addEventListener('click', (e) => {
+                if (e.target === editorModal) editorModal.classList.add('hidden');
+            });
+
+            // Guardar datos y construir enlace compartible
+            customizerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const typedUrl = inputVideoUrl.value.trim();
+                const finalVideoUrl = typedUrl || (activeObjectUrl ? activeObjectUrl : currentData.videoUrl);
+
+                currentData = {
+                    to: inputTo.value.trim() || DEFAULT_DATA.to,
+                    msg: inputMsg.value.trim() || DEFAULT_DATA.msg,
+                    from: inputFrom.value.trim() || DEFAULT_DATA.from,
+                    videoUrl: finalVideoUrl,
+                    videoName: typedUrl ? "" : currentData.videoName
+                };
+
+                renderMessageContent();
+
+                // Incluir URL de video pública en el enlace si no es un blob local
+                const sharePayload = {
+                    to: currentData.to,
+                    msg: currentData.msg,
+                    from: currentData.from,
+                    videoUrl: currentData.videoUrl.startsWith('blob:') ? "" : currentData.videoUrl
+                };
+
+                // Construir URL limpia con parámetro codificado
+                const encoded = encodeDataToBase64(sharePayload);
+                const baseUrl = window.location.href.split('?')[0].split('#')[0];
+                const shareUrl = `${baseUrl}?m=${encoded}`;
+
+                // Actualizar barra de direcciones sin recargar
+                try {
+                    window.history.replaceState({}, '', `?m=${encoded}`);
+                } catch (err) {
+                    // Ignorar en entornos sandboxed
+                }
+
+                generatedUrlInput.value = shareUrl;
+                shareBox.classList.remove('hidden');
+                copyFeedback.classList.add('hidden');
+            });
+
+            // Copiar enlace al portapapeles (usando execCommand como respaldo seguro)
+            btnCopyLink.addEventListener('click', () => {
+                generatedUrlInput.select();
+                generatedUrlInput.setSelectionRange(0, 99999);
+                
+                let copied = false;
+                try {
+                    copied = document.execCommand('copy');
+                } catch (err) {
+                    copied = false;
+                }
+
+                if (!copied && navigator.clipboard) {
+                    navigator.clipboard.writeText(generatedUrlInput.value).catch(() => {});
+                }
+
+                copyFeedback.classList.remove('hidden');
+                btnCopyLink.textContent = "¡Copiado!";
+                setTimeout(() => {
+                    btnCopyLink.textContent = "Copiar enlace";
+                }, 2500);
+            });
+
+            // Inicialización al cargar la página
+            window.addEventListener('DOMContentLoaded', () => {
+                loadDataFromURL();
+                renderMessageContent();
+                startAmbientParticles();
+                startDoveFlight();
+            });
+        })();
+    </script>
+</body>
+</html>
